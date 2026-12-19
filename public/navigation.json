@@ -7,6 +7,18 @@
   {
     "label": "User management",
     "route": "/user-management",
-    "icon": "users"
+    "icon": "users",
+    "children": [
+      {
+        "label": "Roles",
+        "route": "/user-management/roles",
+        "icon": "shield"
+      },
+      {
+        "label": "Status",
+        "route": "/user-management/status",
+        "icon": "activity"
+      }
+    ]
   }
 ]

@@ -1,38 +1,81 @@
-<div class="modal-header">
-  <h2 class="modal-title">Add user</h2>
-  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss()"></button>
-</div>
+<div class="modal_container">
+  <div class="modal_header">
+    <div class="text">{{ title }}</div>
+    <button
+      type="button"
+      class="modal_close_btn pointer"
+      aria-label="Close"
+      (click)="activeModal.dismiss()"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
 
-<form [formGroup]="form" (ngSubmit)="submit()">
-  <div class="modal-body">
-    <div class="mb-3">
-      <label class="form-label" for="name">Name</label>
-      <input id="name" class="form-control" formControlName="name" />
-    </div>
-    <div class="mb-3">
-      <label class="form-label" for="email">Email</label>
-      <input id="email" type="email" class="form-control" formControlName="email" />
-    </div>
-    <div class="row">
-      <div class="col-md-6 mb-3">
-        <label class="form-label" for="role">Role</label>
-        <select id="role" class="form-select" formControlName="role">
-          <option>User</option>
-          <option>Manager</option>
-          <option>Administrator</option>
-        </select>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="modal_body myForm">
+      <div class="row_div">
+        <label for="name">Name <sup *ngIf="mode !== 'view'">*</sup></label>
+        <div class="field_wrap">
+          <input
+            id="name"
+            formControlName="name"
+            placeholder="Enter full name"
+            [class.disabled]="mode === 'view'"
+          />
+          <span class="error" *ngIf="mode !== 'view' && form.controls.name.touched && form.controls.name.invalid">
+            Name is required.
+          </span>
+        </div>
       </div>
-      <div class="col-md-6 mb-3">
-        <label class="form-label" for="status">Status</label>
-        <select id="status" class="form-select" formControlName="status">
-          <option>Active</option>
-          <option>Inactive</option>
-        </select>
+
+      <div class="row_div">
+        <label for="email">Email <sup *ngIf="mode !== 'view'">*</sup></label>
+        <div class="field_wrap">
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="Enter email address"
+            [class.disabled]="mode === 'view'"
+          />
+          <span class="error" *ngIf="mode !== 'view' && form.controls.email.touched && form.controls.email.invalid">
+            Please enter a valid email address.
+          </span>
+        </div>
+      </div>
+
+      <div class="row_div">
+        <label for="role">Role <sup *ngIf="mode !== 'view'">*</sup></label>
+        <div class="field_wrap">
+          <select id="role" class="form_select" formControlName="role">
+            <option>User</option>
+            <option>Manager</option>
+            <option>Administrator</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row_div">
+        <label for="status">Status <sup *ngIf="mode !== 'view'">*</sup></label>
+        <div class="field_wrap">
+          <select id="status" class="form_select" formControlName="status">
+            <option>Active</option>
+            <option>Inactive</option>
+          </select>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="modal-footer">
-    <button type="button" class="btn btn-outline-secondary" (click)="activeModal.dismiss()">Cancel</button>
-    <button type="submit" class="btn btn-primary">Add user</button>
-  </div>
-</form>
+
+    <div class="modal_footer">
+      <button type="button" class="outline_btn pointer" (click)="activeModal.dismiss()">
+        {{ mode === 'view' ? 'Close' : 'Cancel' }}
+      </button>
+      <button *ngIf="mode !== 'view'" type="submit" class="fill_btn pointer">
+        {{ submitLabel }}
+      </button>
+    </div>
+  </form>
+</div>

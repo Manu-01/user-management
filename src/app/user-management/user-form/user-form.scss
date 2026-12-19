@@ -1,0 +1,93 @@
+@use '../../../scss/sass-utils/function' as *;
+@use '../../../scss/sass-utils/mixin' as *;
+
+.modal_container {
+  background-color: var(--white);
+  border-radius: rem(16px);
+  overflow: hidden;
+}
+
+.modal_header {
+  @include flex(space-between, center);
+  height: rem(56px);
+  padding: 0 rem(32px);
+  border-bottom: rem(1px) solid var(--neutral-100);
+
+  .text {
+    @include fontStyle(var(--fs-18), rem(24px), 600);
+    color: var(--neutral-600);
+  }
+}
+
+.modal_close_btn {
+  @include box(rem(32px), rem(32px));
+  min-width: unset;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--neutral-500);
+
+  svg {
+    @include box(rem(20px), rem(20px));
+  }
+
+  &:hover {
+    color: var(--neutral-900);
+  }
+}
+
+.modal_body {
+  padding: rem(32px);
+
+  .row_div {
+    align-items: flex-start;
+
+    label {
+      padding-top: rem(18px);
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .field_wrap {
+    width: 100%;
+    @include flex(flex-start, stretch, rem(4px), column);
+  }
+
+  .form_select {
+    @include box(100%, rem(56px));
+    border: rem(1px) solid var(--neutral-300);
+    border-radius: rem(8px);
+    background-color: var(--white);
+    color: var(--neutral-900);
+    @include fontStyle(var(--fs-20), rem(24px), 400);
+    outline: none;
+    padding: 0 rem(16px);
+
+    &:disabled {
+      background-color: var(--neutral-100);
+      color: var(--neutral-500);
+      pointer-events: none;
+    }
+  }
+}
+
+.modal_footer {
+  @include box(100%, rem(88px));
+  padding: rem(16px) rem(32px);
+  @include flex(flex-end, center, rem(12px));
+  border-top: rem(1px) solid var(--neutral-100);
+}
+
+@media (max-width: 767.98px) {
+  .modal_body .row_div {
+    flex-direction: column;
+    align-items: stretch;
+
+    label {
+      padding-top: 0;
+    }
+  }
+}

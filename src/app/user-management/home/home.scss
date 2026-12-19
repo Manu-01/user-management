@@ -1,0 +1,20 @@
+@use '../../../scss/sass-utils/function' as *;
+@use '../../../scss/sass-utils/mixin' as *;
+
+.home-page {
+  background-color: var(--white);
+  border: rem(1px) solid var(--neutral-200);
+  border-radius: rem(16px);
+  padding: rem(24px) rem(32px);
+
+  h1 {
+    @include fontStyle(var(--fs-24), rem(32px), 700);
+    color: var(--neutral-600);
+    margin-bottom: rem(8px);
+  }
+
+  p {
+    @include fontStyle(var(--fs-16), rem(24px), 400);
+    color: var(--neutral-500);
+  }
+}

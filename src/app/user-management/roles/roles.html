@@ -1,0 +1,24 @@
+<section class="page">
+  <app-breadcrumb></app-breadcrumb>
+
+  <div class="box">
+    <header class="organisation_header_section">
+      <div class="left_item">
+        <span class="signature">Roles</span>
+        <span class="signature_count active">{{ roles.length }}</span>
+      </div>
+    </header>
+
+    <div class="table_height">
+      <cats-data-grid
+        [rowData]="roles"
+        [colDefs]="colDefs"
+        [totalRecords]="roles.length"
+        [sortingRequired]="true"
+        [filterRequired]="true"
+        [paginationRequired]="true"
+        [pageSize]="10"
+      ></cats-data-grid>
+    </div>
+  </div>
+</section>

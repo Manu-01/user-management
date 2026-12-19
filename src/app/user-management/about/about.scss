@@ -1,0 +1,69 @@
+@use '../../../scss/sass-utils/function' as *;
+@use '../../../scss/sass-utils/mixin' as *;
+
+.page {
+  width: 100%;
+}
+
+.box {
+  background-color: var(--white);
+  border-radius: rem(16px);
+  border: rem(1px) solid var(--neutral-200);
+  overflow: hidden;
+}
+
+.organisation_header_section {
+  @include box(100%, rem(48px));
+  @include flex(flex-start, center);
+  padding: 0 rem(16px);
+  border-bottom: rem(1px) solid var(--neutral-200);
+
+  .signature {
+    @include fontStyle(var(--fs-16), rem(24px), 600);
+    color: var(--neutral-600);
+  }
+}
+
+.about_body {
+  padding: rem(24px);
+  @include flex(flex-start, stretch, rem(24px), column);
+}
+
+.about_section {
+  @include flex(flex-start, flex-start, rem(8px), column);
+
+  h2 {
+    @include fontStyle(var(--fs-20), rem(28px), 600);
+    color: var(--neutral-600);
+  }
+
+  p {
+    @include fontStyle(var(--fs-16), rem(24px), 400);
+    color: var(--neutral-500);
+    max-width: rem(760px);
+  }
+}
+
+.info_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(rem(220px), 1fr));
+  gap: rem(16px);
+}
+
+.info_card {
+  padding: rem(16px);
+  border-radius: rem(8px);
+  border: rem(1px) solid var(--neutral-200);
+  background-color: var(--blue-50);
+  @include flex(flex-start, flex-start, rem(6px), column);
+
+  .label {
+    @include fontStyle(var(--fs-14), rem(20px), 600);
+    color: var(--blue-700);
+  }
+
+  .value {
+    @include fontStyle(var(--fs-14), rem(20px), 400);
+    color: var(--neutral-500);
+  }
+}

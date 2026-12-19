@@ -3,15 +3,62 @@
     <span class="brand-mark">UM</span>
     <span class="brand-name">Admin</span>
   </div>
-  <nav class="nav-list">
-    <a
-      *ngFor="let item of navigation"
-      [routerLink]="item.route"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }"
-    >
-      <span class="nav-icon" aria-hidden="true" [innerHTML]="iconSvg(item.icon)"></span>
-      <span>{{ item.label }}</span>
-    </a>
+  <nav class="nav-list" aria-label="Main navigation">
+    @for (item of navigation(); track item.route) {
+      @if (item.children?.length) {
+        <div class="nav-group">
+          <div class="nav-group-header">
+            <a
+              class="nav-link-item"
+              [routerLink]="item.route"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: false }"
+              (click)="onParentLinkClick(item)"
+            >
+              <span class="nav-icon" aria-hidden="true" [innerHTML]="iconSvg(item.icon)"></span>
+              <span class="nav-label">{{ item.label }}</span>
+            </a>
+            <button
+              type="button"
+              class="nav-toggle-btn"
+              [class.expanded]="isExpanded(item.route)"
+              [attr.aria-expanded]="isExpanded(item.route)"
+              [attr.aria-label]="'Toggle ' + item.label + ' submenu'"
+              (click)="toggleMenu(item.route, $event)"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          @if (isExpanded(item.route)) {
+            <div class="sub-nav-list">
+              @for (child of item.children; track child.route) {
+                <a
+                  class="sub-nav-link"
+                  [routerLink]="child.route"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                >
+                  <span class="nav-icon" aria-hidden="true" [innerHTML]="iconSvg(child.icon)"></span>
+                  <span>{{ child.label }}</span>
+                </a>
+              }
+            </div>
+          }
+        </div>
+      } @else {
+        <a
+          class="nav-link-item"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <span class="nav-icon" aria-hidden="true" [innerHTML]="iconSvg(item.icon)"></span>
+          <span class="nav-label">{{ item.label }}</span>
+        </a>
+      }
+    }
   </nav>
 </aside>

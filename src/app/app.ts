@@ -2,11 +2,12 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { Sidebar } from './sidebar/sidebar/sidebar';
-import { BreadcrumbItem, BreadcrumbService } from './auth/breadcrumb.service';
+import { Loader } from './shared/loader/loader';
+import { BreadcrumbItem, BreadcrumbService } from './shared/breadcrumb/breadcrumb.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Sidebar],
+  imports: [RouterOutlet, Sidebar, Loader],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

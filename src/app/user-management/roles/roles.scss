@@ -1,0 +1,49 @@
+@use '../../../scss/sass-utils/function' as *;
+@use '../../../scss/sass-utils/mixin' as *;
+
+.page {
+  width: 100%;
+}
+
+.box {
+  background-color: var(--white);
+  border-top-left-radius: rem(16px);
+  border-top-right-radius: rem(16px);
+  border: rem(1px) solid var(--neutral-200);
+  border-bottom: 0;
+}
+
+.organisation_header_section {
+  @include box(100%, rem(48px));
+  @include flex(space-between, center);
+  padding: 0 rem(16px);
+  border-bottom: rem(1px) solid var(--neutral-200);
+  border-top-left-radius: rem(16px);
+  border-top-right-radius: rem(16px);
+
+  .left_item {
+    @include flex(flex-start, center, rem(8px));
+
+    .signature {
+      @include fontStyle(var(--fs-16), rem(24px), 600);
+      color: var(--neutral-600);
+    }
+
+    .signature_count {
+      border-radius: rem(16px);
+      @include flex(center, center);
+      @include fontStyle(var(--fs-12), rem(14px), 500);
+      padding: rem(3px) rem(8px);
+
+      &.active {
+        background-color: var(--blue-100);
+        color: var(--blue-700);
+      }
+    }
+  }
+}
+
+.table_height {
+  padding: rem(8px) rem(16px) 0 rem(16px);
+  width: 100%;
+}

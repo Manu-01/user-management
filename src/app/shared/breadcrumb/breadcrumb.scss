@@ -1,0 +1,31 @@
+@use '../../../scss/sass-utils/function' as *;
+@use '../../../scss/sass-utils/mixin' as *;
+
+.breadcrumb {
+  margin-bottom: rem(12px);
+  @include fontStyle(var(--fs-14), rem(20px), 500);
+  color: var(--neutral-500);
+
+  .breadcrumb-item {
+    color: var(--neutral-500);
+
+    a {
+      color: var(--blue-600);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--blue-700);
+        text-decoration: underline;
+      }
+    }
+
+    &.active {
+      color: var(--neutral-600);
+      font-weight: 600;
+    }
+
+    & + .breadcrumb-item::before {
+      color: var(--neutral-400);
+    }
+  }
+}

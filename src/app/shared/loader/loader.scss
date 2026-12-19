@@ -1,0 +1,36 @@
+@use '../../../scss/sass-utils/function' as *;
+@use '../../../scss/sass-utils/mixin' as *;
+
+.overlay {
+  @include box(100%, 100%);
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  background-color: rgba(8, 30, 70, 0.7);
+  overflow-x: hidden;
+  transition: 0.3s;
+}
+
+.loader_container {
+  height: 100vh;
+  width: 100vw;
+  @include flex(center, center);
+  position: relative;
+}
+
+.loader {
+  width: rem(50px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: rem(4px) solid var(--white);
+  border-right-color: var(--neutral-400);
+  animation: l2 1s infinite linear;
+  box-shadow: 0 0 0px var(--white), 0 0 0px var(--white), 0 0 rem(4px) var(--white);
+}
+
+@keyframes l2 {
+  to {
+    transform: rotate(1turn);
+  }
+}

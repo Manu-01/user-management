@@ -1,17 +1,20 @@
+@use '../scss/sass-utils/function' as *;
+@use '../scss/sass-utils/mixin' as *;
+
 .app-shell {
   min-height: 100vh;
-  background: #f7faff;
+  background-color: var(--blue-50);
 }
 
 .app-content {
-  margin-left: 240px;
+  margin-left: rem(240px);
   min-height: 100vh;
-  padding: 28px;
+  padding: rem(16px);
 }
 
 @media (max-width: 767.98px) {
   .app-content {
     margin-left: 0;
-    padding: 16px;
+    padding: rem(16px);
   }
 }

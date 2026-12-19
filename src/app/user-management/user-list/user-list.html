@@ -1,0 +1,83 @@
+<section class="page">
+  <div class="box">
+    <div class="organisation_home_section">
+      <header class="organisation_header_section">
+        <div class="left_item">
+          <span class="signature">User List</span>
+          <span class="signature_count active">{{ filteredUsers.length }}</span>
+        </div>
+
+        <div class="right_item">
+          <div class="search_input_box" *ngIf="searchOpen">
+            <input
+              class="filter_search_box"
+              type="search"
+              [(ngModel)]="searchText"
+              placeholder="Search User By Name"
+              aria-label="Search users"
+            />
+          </div>
+          <button
+            class="header_icon_btn pointer"
+            type="button"
+            (click)="toggleSearch()"
+            [attr.aria-expanded]="searchOpen"
+            aria-label="Toggle search"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <button class="fill_btn header_add_btn pointer" type="button" (click)="openAddUser()">
+            <span aria-hidden="true">+</span>
+            <span>Add User</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="table_height">
+        <cats-data-grid
+          [rowData]="filteredUsers"
+          [colDefs]="colDefs"
+          [totalRecords]="filteredUsers.length"
+          [sortingRequired]="true"
+          [filterRequired]="true"
+          [paginationRequired]="true"
+          [pageSize]="10"
+        ></cats-data-grid>
+      </div>
+    </div>
+  </div>
+</section>
+
+<ng-template #deleteConfirmModal let-modal>
+  <div class="confirm_modal_container">
+    <div class="confirm_modal_header">
+      <div class="text">Delete User</div>
+      <button
+        type="button"
+        class="modal_close_btn pointer"
+        aria-label="Close"
+        (click)="modal.dismiss()"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="confirm_modal_body">
+      <p>
+        Are you sure you want to delete
+        <strong>{{ userToDelete?.name }}</strong>?
+      </p>
+    </div>
+    <div class="confirm_modal_footer">
+      <button type="button" class="outline_btn pointer" (click)="modal.dismiss()">Cancel</button>
+      <button type="button" class="delete_confirm_btn pointer" (click)="modal.close(true)">
+        Delete
+      </button>
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,24 @@
+<section class="page">
+  <app-breadcrumb></app-breadcrumb>
+
+  <div class="box">
+    <header class="organisation_header_section">
+      <div class="left_item">
+        <span class="signature">Status</span>
+        <span class="signature_count active">{{ statuses.length }}</span>
+      </div>
+    </header>
+
+    <div class="table_height">
+      <cats-data-grid
+        [rowData]="statuses"
+        [colDefs]="colDefs"
+        [totalRecords]="statuses.length"
+        [sortingRequired]="true"
+        [filterRequired]="true"
+        [paginationRequired]="true"
+        [pageSize]="10"
+      ></cats-data-grid>
+    </div>
+  </div>
+</section>
