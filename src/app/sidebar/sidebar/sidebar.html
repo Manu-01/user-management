@@ -1,0 +1,17 @@
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-mark">UM</span>
+    <span class="brand-name">Admin</span>
+  </div>
+  <nav class="nav-list">
+    <a
+      *ngFor="let item of navigation"
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <span class="nav-icon" aria-hidden="true" [innerHTML]="iconSvg(item.icon)"></span>
+      <span>{{ item.label }}</span>
+    </a>
+  </nav>
+</aside>

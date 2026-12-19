@@ -1,0 +1,41 @@
+<section class="page">
+  <app-breadcrumb></app-breadcrumb>
+
+  <header class="page-header">
+    <div class="title-wrap">
+      <h1>User List</h1>
+      <span class="count-badge">{{ filteredUsers.length }}</span>
+    </div>
+
+    <div class="header-actions">
+      <div class="search-control" [class.open]="searchOpen">
+        <input
+          *ngIf="searchOpen"
+          class="form-control"
+          type="search"
+          [(ngModel)]="searchText"
+          placeholder="Search users"
+          aria-label="Search users"
+        />
+      </div>
+      <button class="btn icon-btn" type="button" (click)="toggleSearch()" [attr.aria-expanded]="searchOpen">
+        <span aria-hidden="true">&#128269;</span>
+      </button>
+      <button class="btn btn-primary add-btn" type="button" (click)="openAddUser()">
+        <span aria-hidden="true">+</span> Add user
+      </button>
+    </div>
+  </header>
+
+  <div class="grid-card">
+    <cats-data-grid
+      [rowData]="filteredUsers"
+      [colDefs]="colDefs"
+      [totalRecords]="filteredUsers.length"
+      [sortingRequired]="true"
+      [filterRequired]="true"
+      [paginationRequired]="true"
+      [pageSize]="10"
+    ></cats-data-grid>
+  </div>
+</section>

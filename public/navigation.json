@@ -1,0 +1,12 @@
+[
+  {
+    "label": "Home",
+    "route": "/home",
+    "icon": "home"
+  },
+  {
+    "label": "User management",
+    "route": "/user-management",
+    "icon": "users"
+  }
+]
