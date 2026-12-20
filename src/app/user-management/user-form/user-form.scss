@@ -39,6 +39,21 @@
 .modal_body {
   padding: rem(32px);
 
+  .form_error_banner {
+    margin-bottom: rem(16px);
+    padding: rem(12px) rem(16px);
+    border-radius: rem(8px);
+    border: rem(1px) solid var(--red-200);
+    background-color: var(--red-50, #fef2f2);
+    color: var(--red);
+    @include fontStyle(var(--fs-14), rem(20px), 500);
+  }
+
+  .hint {
+    @include fontStyle(var(--fs-14), rem(20px), 400);
+    color: var(--neutral-500);
+  }
+
   .row_div {
     align-items: flex-start;
 

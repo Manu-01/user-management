@@ -122,6 +122,26 @@
   }
 }
 
+.api_error_banner {
+  @include flex(space-between, center, rem(12px));
+  margin: rem(12px) rem(16px) 0;
+  padding: rem(10px) rem(14px);
+  border-radius: rem(8px);
+  border: rem(1px) solid var(--red-200);
+  background-color: var(--red-50, #fef2f2);
+  color: var(--red);
+  @include fontStyle(var(--fs-14), rem(20px), 500);
+
+  .retry_btn {
+    border: rem(1px) solid var(--red-200);
+    background-color: var(--white);
+    color: var(--red);
+    border-radius: rem(6px);
+    padding: rem(4px) rem(10px);
+    @include fontStyle(var(--fs-12), rem(16px), 600);
+  }
+}
+
 .table_height {
   padding: rem(8px) rem(16px) 0 rem(16px);
   width: 100%;

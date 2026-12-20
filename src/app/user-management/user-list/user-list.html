@@ -4,16 +4,17 @@
       <header class="organisation_header_section">
         <div class="left_item">
           <span class="signature">User List</span>
-          <span class="signature_count active">{{ filteredUsers.length }}</span>
+          <span class="signature_count active">{{ displayCount() }}</span>
         </div>
 
         <div class="right_item">
-          <div class="search_input_box" *ngIf="searchOpen">
+          <div class="search_input_box" *ngIf="searchOpen()">
             <input
               class="filter_search_box"
               type="search"
-              [(ngModel)]="searchText"
-              placeholder="Search User By Name"
+              [ngModel]="searchText()"
+              (ngModelChange)="searchText.set($event)"
+              placeholder="Search User By Name or Email"
               aria-label="Search users"
             />
           </div>
@@ -21,7 +22,7 @@
             class="header_icon_btn pointer"
             type="button"
             (click)="toggleSearch()"
-            [attr.aria-expanded]="searchOpen"
+            [attr.aria-expanded]="searchOpen()"
             aria-label="Toggle search"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -36,15 +37,23 @@
         </div>
       </header>
 
+      <div class="api_error_banner" role="alert" *ngIf="errorMessage()">
+        <span>{{ errorMessage() }}</span>
+        <button type="button" class="retry_btn pointer" (click)="loadUsers()">Retry</button>
+      </div>
+
       <div class="table_height">
         <cats-data-grid
-          [rowData]="filteredUsers"
+          [rowData]="filteredUsers()"
           [colDefs]="colDefs"
-          [totalRecords]="filteredUsers.length"
+          [totalRecords]="totalRecords()"
+          [pageNumber]="currentPage() + 1"
+          [pageSize]="pageSize()"
+          [pageSizeList]="pageSizeList"
           [sortingRequired]="true"
           [filterRequired]="true"
           [paginationRequired]="true"
-          [pageSize]="10"
+          (onPaginationChange)="onPaginationChange($event)"
         ></cats-data-grid>
       </div>
     </div>
@@ -70,7 +79,7 @@
     <div class="confirm_modal_body">
       <p>
         Are you sure you want to delete
-        <strong>{{ userToDelete?.name }}</strong>?
+        <strong>{{ userToDelete()?.firstName }} {{ userToDelete()?.lastName }}</strong>?
       </p>
     </div>
     <div class="confirm_modal_footer">

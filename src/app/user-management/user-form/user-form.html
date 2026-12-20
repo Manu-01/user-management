@@ -16,17 +16,42 @@
 
   <form [formGroup]="form" (ngSubmit)="submit()">
     <div class="modal_body myForm">
+      <div class="form_error_banner" role="alert" *ngIf="errorMessage()">
+        {{ errorMessage() }}
+      </div>
+
       <div class="row_div">
-        <label for="name">Name <sup *ngIf="mode !== 'view'">*</sup></label>
+        <label for="firstName">First Name <sup *ngIf="mode !== 'view'">*</sup></label>
         <div class="field_wrap">
           <input
-            id="name"
-            formControlName="name"
-            placeholder="Enter full name"
+            id="firstName"
+            formControlName="firstName"
+            placeholder="Enter first name"
             [class.disabled]="mode === 'view'"
           />
-          <span class="error" *ngIf="mode !== 'view' && form.controls.name.touched && form.controls.name.invalid">
-            Name is required.
+          <span
+            class="error"
+            *ngIf="mode !== 'view' && form.controls.firstName.touched && form.controls.firstName.invalid"
+          >
+            First name is required.
+          </span>
+        </div>
+      </div>
+
+      <div class="row_div">
+        <label for="lastName">Last Name <sup *ngIf="mode !== 'view'">*</sup></label>
+        <div class="field_wrap">
+          <input
+            id="lastName"
+            formControlName="lastName"
+            placeholder="Enter last name"
+            [class.disabled]="mode === 'view'"
+          />
+          <span
+            class="error"
+            *ngIf="mode !== 'view' && form.controls.lastName.touched && form.controls.lastName.invalid"
+          >
+            Last name is required.
           </span>
         </div>
       </div>
@@ -41,30 +66,84 @@
             placeholder="Enter email address"
             [class.disabled]="mode === 'view'"
           />
-          <span class="error" *ngIf="mode !== 'view' && form.controls.email.touched && form.controls.email.invalid">
-            Please enter a valid email address.
+          <span class="hint" *ngIf="mode !== 'view' && form.controls.email.pending">
+            Checking email availability...
+          </span>
+          <span
+            class="error"
+            *ngIf="mode !== 'view' && form.controls.email.touched && form.controls.email.hasError('required')"
+          >
+            Email is required.
+          </span>
+          <span
+            class="error"
+            *ngIf="mode !== 'view' && form.controls.email.touched && form.controls.email.hasError('email')"
+          >
+            Please provide a valid email.
+          </span>
+          <span
+            class="error"
+            *ngIf="mode !== 'view' && (form.controls.email.touched || form.controls.email.dirty) && form.controls.email.hasError('emailTaken')"
+          >
+            Email already exists.
           </span>
         </div>
       </div>
 
       <div class="row_div">
-        <label for="role">Role <sup *ngIf="mode !== 'view'">*</sup></label>
+        <label for="phone">Phone</label>
         <div class="field_wrap">
-          <select id="role" class="form_select" formControlName="role">
-            <option>User</option>
-            <option>Manager</option>
-            <option>Administrator</option>
-          </select>
+          <input
+            id="phone"
+            type="tel"
+            formControlName="phone"
+            placeholder="Enter phone number (10-15 digits)"
+            [class.disabled]="mode === 'view'"
+          />
+          <span
+            class="error"
+            *ngIf="mode !== 'view' && form.controls.phone.touched && form.controls.phone.hasError('phoneLength')"
+          >
+            Phone number must be between 10 and 15 characters.
+          </span>
         </div>
       </div>
 
       <div class="row_div">
-        <label for="status">Status <sup *ngIf="mode !== 'view'">*</sup></label>
+        <label for="age">Age <sup *ngIf="mode !== 'view'">*</sup></label>
         <div class="field_wrap">
-          <select id="status" class="form_select" formControlName="status">
-            <option>Active</option>
-            <option>Inactive</option>
-          </select>
+          <input
+            id="age"
+            type="number"
+            min="18"
+            formControlName="age"
+            placeholder="Enter age (minimum 18)"
+            [class.disabled]="mode === 'view'"
+          />
+          <span
+            class="error"
+            *ngIf="mode !== 'view' && form.controls.age.touched && form.controls.age.hasError('required')"
+          >
+            Age is required.
+          </span>
+          <span
+            class="error"
+            *ngIf="mode !== 'view' && form.controls.age.touched && form.controls.age.hasError('min')"
+          >
+            Age must be at least 18.
+          </span>
+        </div>
+      </div>
+
+      <div class="row_div" *ngIf="mode === 'view' && user?.createdAt">
+        <label for="createdAt">Created At</label>
+        <div class="field_wrap">
+          <input
+            id="createdAt"
+            class="disabled"
+            [value]="user?.createdAt | date: 'medium'"
+            readonly
+          />
         </div>
       </div>
     </div>
@@ -73,7 +152,12 @@
       <button type="button" class="outline_btn pointer" (click)="activeModal.dismiss()">
         {{ mode === 'view' ? 'Close' : 'Cancel' }}
       </button>
-      <button *ngIf="mode !== 'view'" type="submit" class="fill_btn pointer">
+      <button
+        *ngIf="mode !== 'view'"
+        type="submit"
+        class="fill_btn pointer"
+        [disabled]="saving() || form.pending"
+      >
         {{ submitLabel }}
       </button>
     </div>
